@@ -1,0 +1,71 @@
+---
+import { getLang, useTranslations, pagePath } from '../../i18n';
+
+const base = import.meta.env.BASE_URL;
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+
+const link = 'text-white/80 hover:text-white transition-colors';
+const social = 'w-8 h-8 rounded-full border border-white/70 flex items-center justify-center hover:bg-white/15 transition-colors';
+---
+
+<footer class="hidden lg:block bg-primary text-white">
+  <div class="max-w-6xl mx-auto px-10 py-14">
+    <div class="grid grid-cols-[auto_1fr_1fr_1.3fr] gap-16">
+      <!-- Round logo and social links -->
+      <div>
+        <a href={pagePath('home', lang)} class="w-24 h-24 rounded-full border-2 border-white flex items-center justify-center">
+          <img src={`${base}images/logo/logo-light.svg`} alt={t.site.logoAlt} class="w-16 h-16" />
+        </a>
+        <div class="flex gap-2 mt-4">
+          <a href="https://ig.me/m/tortugasvpa" target="_blank" rel="noreferrer" class={social}>
+            <img alt="Instagram" src={`${base}images/icons/instagram.svg`} class="w-4 h-4" />
+          </a>
+          <a href="https://wa.me/50671950042" target="_blank" rel="noreferrer" class={social}>
+            <img alt="WhatsApp" src={`${base}images/icons/wa2.svg`} class="w-4 h-4" />
+          </a>
+          <a href="mailto:volunteercoordination@asvpa.org" class={social}>
+            <img alt={t.footer.email} src={`${base}images/icons/email3.svg`} class="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="text-sm font-bold mb-4">{t.footer.quickLinks}</h4>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href={pagePath('about', lang)} class={link}>{t.nav.aboutUs}</a></li>
+          <li><a href={pagePath('projects', lang)} class={link}>{t.footer.ourProjects}</a></li>
+          <li><a href={pagePath('services', lang)} class={link}>{t.footer.volunteerServices}</a></li>
+          <li><a href={pagePath('expect', lang)} class={link}>{t.nav.whatToExpect}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-bold mb-4">{t.footer.terms}</h4>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href={pagePath('faq', lang)} class={link}>{t.nav.faq}</a></li>
+          <li><a href="https://www.termsfeed.com/live/763603f9-fbc4-400f-be26-bd561ae72d60" target="_blank" rel="noreferrer" class={link}>{t.footer.terms}</a></li>
+          <li><a href="#" class={link}>{t.footer.privacy}</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="text-sm font-bold mb-4">{t.footer.getInTouch}</h4>
+        <ul class="space-y-2.5 text-xs mb-5">
+          <li><a href="mailto:volunteercoordination@asvpa.org" class={link}>volunteercoordination@asvpa.org</a></li>
+          <li><a href="https://wa.me/50671950042" target="_blank" rel="noreferrer" class={link}>WhatsApp +506 71950042</a></li>
+          <li><a href="https://ig.me/m/tortugasvpa" target="_blank" rel="noreferrer" class={link}>Instagram @tortugasvpa</a></li>
+        </ul>
+        <a href={pagePath('register', lang)} class="btn btn-light">{t.nav.register}</a>
+      </div>
+    </div>
+
+    <div class="border-t border-white/15 mt-12 pt-6 flex justify-between text-xs text-white/60">
+      <div>© {new Date().getFullYear()} Costa Rica Sea Turtles. {t.footer.rights}</div>
+      <div class="italic">{t.footer.slogan}</div>
+    </div>
+  </div>
+</footer>

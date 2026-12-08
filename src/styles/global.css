@@ -1,21 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  /* Main Site Colors */
-  --color-primary: #0e7490;        /* cyan-700 - main brand color */
-  --color-primary-dark: #0c5f7a;   /* darker shade for hover states */
-  --color-secondary: #ffffff;       /* white - secondary color */
-  --color-tertiary: #000000;        /* black - tertiary color */
-  
-  /* Legacy colors (kept for compatibility) */
-  --color-esmeralda: #3b7a7d;
-  --color-teal-100: #157075;
-  --color-darkslategray: #0c6267;
+  /* Brand palette */
+  --color-primary: #183246;        /* deep navy - main brand color */
+  --color-primary-dark: #10222f;   /* darker navy for hover states */
+  --color-primary-light: #2b4a63;  /* lighter navy for hover on dark surfaces */
+  --color-mist: #eff6fb;           /* pale blue for soft backgrounds and blobs */
+  --color-secondary: #ffffff;
+  --color-tertiary: #000000;
+
+  /* Legacy names (kept for compatibility) */
+  --color-esmeralda: #183246;
+  --color-teal-100: #183246;
+  --color-darkslategray: #10222f;
   --color-silver: #a7bfc7;
-  --color-lightblue: #9bc0c2;
-  
-  --font-family-lato: Lato, sans-serif;
-  
+  --color-lightblue: #eff6fb;
+
+  --font-sans: Poppins, ui-sans-serif, system-ui, sans-serif;
+  --font-lato: Poppins, ui-sans-serif, system-ui, sans-serif;
+
   --font-size-title: 1.5rem;
   --font-size-bigtitle: 1.8rem;
   --font-size-11xl: 2.14rem;
@@ -31,12 +34,18 @@
 }
 
 html {
-  width: 100vw;
-  height: 100vh;
-  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Stop sideways scrolling without turning the page into a second scroll area,
+   which would break links that jump to a section */
+html, body {
+  overflow-x: clip;
 }
 
 body {
+  background-color: #ffffff;
+  color: var(--color-primary);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -46,10 +55,58 @@ img, picture, video, canvas, svg {
   max-width: 100%;
 }
 
-input, button, textarea, select {
-  font: inherit;
+/* In the base layer so Tailwind's text utilities can still restyle buttons */
+@layer base {
+  input, button, textarea, select {
+    font: inherit;
+  }
 }
 
 p, h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
+}
+
+/* Top bar: see-through over a page's hero image, solid navy once you scroll (or when there is no hero) */
+[data-nav] {
+  background-color: rgb(24 50 70 / 0.97);
+  box-shadow: 0 1px 12px rgb(0 0 0 / 0.18);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+body:has([data-hero]) [data-nav]:not(.is-scrolled):not(.is-open) {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Pill buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.75rem;
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn-light { background-color: #fff; color: var(--color-primary); }
+.btn-light:hover { background-color: var(--color-mist); }
+.btn-outline { border-color: var(--color-primary); color: var(--color-primary); }
+.btn-outline:hover { background-color: var(--color-primary); color: #fff; }
+.btn-outline-light { border-color: #fff; color: #fff; }
+.btn-outline-light:hover { background-color: #fff; color: var(--color-primary); }
+
+/* Soft organic shape behind the feature icons */
+.blob {
+  background-color: var(--color-mist);
+  border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
+}
+
+/* The duty you jumped to from the shortcuts gets a navy outline */
+.duty:target {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }

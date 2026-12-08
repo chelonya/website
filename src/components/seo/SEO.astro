@@ -1,0 +1,80 @@
+---
+import { getLang, useTranslations, getPageKey, pagePath, languages, defaultLang, type Lang } from '../../i18n';
+
+export interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  canonical?: string;
+}
+
+const {
+  title,
+  description,
+  image = '/logo.png',
+  type = 'website',
+  noindex = false,
+  canonical,
+} = Astro.props;
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+
+const siteUrl = 'https://www.asvpa.org';
+const fullTitle = `${title} | ${t.site.titleSuffix}`;
+const canonicalURL = canonical || new URL(Astro.url.pathname, siteUrl).href;
+const imageUrl = new URL(image, siteUrl).href;
+
+// The same page in every language, so search engines show the right one to each visitor
+const ogLocales: Record<Lang, string> = { en: 'en_US', es: 'es_CR' };
+const pageKey = getPageKey(Astro.url);
+const withSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`);
+const alternates = pageKey
+  ? (Object.keys(languages) as Lang[]).map((l) => ({
+      lang: l,
+      href: new URL(withSlash(pagePath(pageKey, l)), siteUrl).href,
+    }))
+  : [];
+const defaultAlternate = alternates.find((a) => a.lang === defaultLang);
+---
+
+<!-- Primary Meta Tags -->
+<title>{fullTitle}</title>
+<meta name="title" content={fullTitle} />
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Language versions -->
+{alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+{defaultAlternate && <link rel="alternate" hreflang="x-default" href={defaultAlternate.href} />}
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:site_name" content="Costa Rica Sea Turtles" />
+<meta property="og:locale" content={ogLocales[lang]} />
+{alternates.filter((a) => a.lang !== lang).map((a) => <meta property="og:locale:alternate" content={ogLocales[a.lang]} />)}
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:url" content={canonicalURL} />
+<meta property="twitter:title" content={fullTitle} />
+<meta property="twitter:description" content={description} />
+<meta property="twitter:image" content={imageUrl} />
+
+<!-- Additional SEO -->
+<meta name="keywords" content={t.site.keywords} />
+<meta name="author" content="Costa Rica Sea Turtles" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8" />
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#183246" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />

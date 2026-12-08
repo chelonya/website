@@ -1,0 +1,66 @@
+---
+import { getLang, useTranslations, pagePath, alternatePath, languages } from '../../i18n';
+
+const base = import.meta.env.BASE_URL;
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+const otherLang = lang === 'en' ? 'es' : 'en';
+
+const item = 'block py-3.5 px-6 text-sm font-semibold uppercase tracking-wider text-white/90 hover:bg-white/10 hover:text-white transition-colors';
+---
+
+<div data-nav id="mobileBar" class="lg:hidden fixed top-0 left-0 right-0 z-50 text-white">
+  <div class="grid grid-cols-[1fr_auto_1fr] items-center px-4 h-16">
+    <!-- Hamburger Button -->
+    <button id="menuToggle" aria-label="Menu" aria-expanded="false" class="flex flex-col gap-1.5 w-9 h-9 justify-center p-1.5 justify-self-start">
+      <div class="w-full h-0.5 bg-white transition-all duration-300" id="bar1"></div>
+      <div class="w-full h-0.5 bg-white transition-all duration-300" id="bar2"></div>
+      <div class="w-full h-0.5 bg-white transition-all duration-300" id="bar3"></div>
+    </button>
+
+    <!-- Centered logo -->
+    <a href={pagePath('home', lang)} class="flex items-center gap-2">
+      <img class="w-9 h-9" alt={t.site.logoAlt} src={`${base}images/logo/logo-light.svg`} />
+      <div class="text-xs font-bold leading-tight">Costa Rica<br />Sea Turtles</div>
+    </a>
+
+    <!-- Language -->
+    <a href={alternatePath(Astro.url, otherLang)} hreflang={otherLang} lang={otherLang} aria-label={languages[otherLang]} class="justify-self-end text-xs font-semibold uppercase tracking-wider border border-white/70 rounded-full px-2.5 py-1 hover:bg-white hover:text-primary transition-colors">
+      {otherLang}
+    </a>
+  </div>
+
+  <!-- Mobile Menu -->
+  <nav id="mobileMenu" class="hidden border-t border-white/15 pb-4">
+    <a href={pagePath('home', lang)} class={item}>{t.nav.home}</a>
+    <a href={pagePath('about', lang)} class={item}>{t.nav.aboutUs}</a>
+    <a href={pagePath('projects', lang)} class={item}>{t.nav.projects}</a>
+    <a href={pagePath('services', lang)} class={item}>{t.nav.services}</a>
+    <a href={pagePath('expect', lang)} class={item}>{t.nav.whatToExpect}</a>
+    <a href={pagePath('faq', lang)} class={item}>{t.nav.faq}</a>
+    <div class="px-6 pt-3">
+      <a href={pagePath('register', lang)} class="btn btn-light w-full">{t.nav.register}</a>
+    </div>
+  </nav>
+</div>
+
+<script>
+  const bar = document.getElementById('mobileBar');
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const bar1 = document.getElementById('bar1');
+  const bar2 = document.getElementById('bar2');
+  const bar3 = document.getElementById('bar3');
+
+  menuToggle?.addEventListener('click', () => {
+    const open = mobileMenu?.classList.toggle('hidden') === false;
+    bar?.classList.toggle('is-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    bar1?.classList.toggle('rotate-45');
+    bar1?.classList.toggle('translate-y-2');
+    bar2?.classList.toggle('opacity-0');
+    bar3?.classList.toggle('-rotate-45');
+    bar3?.classList.toggle('-translate-y-2');
+  });
+</script>
