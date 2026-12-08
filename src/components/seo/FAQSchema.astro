@@ -1,0 +1,23 @@
+---
+import { getLang, useTranslations } from '../../i18n';
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+
+// Questions and answers live in src/i18n (faq.schema)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": lang,
+  "mainEntity": t.faq.schema.map((item) => ({
+    "@type": "Question",
+    "name": item.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.a,
+    },
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />

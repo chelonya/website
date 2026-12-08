@@ -1,0 +1,102 @@
+---
+import { getLang, useTranslations } from '../../i18n';
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang).schema;
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "name": "Costa Rica Sea Turtles",
+  "alternateName": "Asociación Salvemos las Tortugas de Parismina",
+  "url": "https://www.asvpa.org",
+  "logo": "https://www.asvpa.org/logo.png",
+  "description": t.organizationDescription,
+  "foundingDate": "2000",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "CR",
+    "addressRegion": "Costa Rica"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": t.contactType,
+    "email": "info@asvpa.org"
+  },
+  "sameAs": [
+    "https://www.instagram.com/tortugasvpa",
+    "https://wa.me/50671950042"
+  ],
+  "areaServed": {
+    "@type": "Country",
+    "name": "Costa Rica"
+  },
+  "knowsAbout": t.knowsAbout
+};
+
+const matapaloLocation = {
+  "@context": "https://schema.org",
+  "@type": "TouristAttraction",
+  "name": t.matapaloName,
+  "description": t.matapaloDescription,
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Matapalo",
+    "addressRegion": "Puntarenas",
+    "addressCountry": "CR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "9.320917",
+    "longitude": "-83.964739"
+  }
+};
+
+const pacuareLocation = {
+  "@context": "https://schema.org",
+  "@type": "TouristAttraction",
+  "name": t.pacuareName,
+  "description": t.pacuareDescription,
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Pacuare",
+    "addressRegion": "Limón",
+    "addressCountry": "CR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "10.219027",
+    "longitude": "-83.275201"
+  }
+};
+
+const volunteerProgram = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOccupationalProgram",
+  "name": t.programName,
+  "description": t.programDescription,
+  "provider": {
+    "@type": "NGO",
+    "name": "Costa Rica Sea Turtles"
+  },
+  "occupationalCategory": t.programCategory,
+  "timeToComplete": "P14D",
+  "programPrerequisites": t.programPrerequisites,
+  "offers": {
+    "@type": "Offer",
+    "price": "40",
+    "priceCurrency": "USD",
+    "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "40",
+      "priceCurrency": "USD",
+      "unitText": t.perDay
+    }
+  }
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(matapaloLocation)} />
+<script type="application/ld+json" set:html={JSON.stringify(pacuareLocation)} />
+<script type="application/ld+json" set:html={JSON.stringify(volunteerProgram)} />

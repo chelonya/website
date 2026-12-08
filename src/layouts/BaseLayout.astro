@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
-import SEO from '../components/SEO.astro';
-import StructuredData from '../components/StructuredData.astro';
+import SEO from '../components/seo/SEO.astro';
+import StructuredData from '../components/seo/StructuredData.astro';
+import { getLang } from '../i18n';
 
 interface Props {
   title: string;
@@ -11,10 +12,11 @@ interface Props {
 }
 
 const { title, description, image, noindex } = Astro.props;
+const lang = getLang(Astro.url);
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <SEO 
       title={title}
@@ -25,7 +27,7 @@ const { title, description, image, noindex } = Astro.props;
     <StructuredData />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Redirect non-www to www -->
     {Astro.url.hostname === 'asvpa.org' && (
       <script is:inline>
@@ -35,7 +37,7 @@ const { title, description, image, noindex } = Astro.props;
       </script>
     )}
   </head>
-  <body class="font-lato overflow-x-hidden">
+  <body class="font-lato">
     <slot />
   </body>
 </html>

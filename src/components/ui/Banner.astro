@@ -1,0 +1,62 @@
+---
+interface Props {
+  bannerImg: string;
+  bannerText: string;
+  subtitle?: string;
+  ctaText?: string;
+  ctaLink?: string;
+  textAlign?: 'left' | 'center' | 'right';
+}
+
+const { bannerImg, bannerText, subtitle, ctaText, ctaLink, textAlign = 'center' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+// Remove leading slash from bannerImg if present, then prepend base
+const imagePath = bannerImg.startsWith('/') ? `${base}${bannerImg.slice(1)}` : `${base}${bannerImg}`;
+
+const alignmentClasses = {
+  left: 'text-left items-start justify-start',
+  center: 'text-center items-center justify-center',
+  right: 'text-right items-end justify-end'
+};
+
+const containerAlignmentClasses = {
+  left: 'justify-start',
+  center: 'justify-center',
+  right: 'justify-end'
+};
+
+const textAlignClass = alignmentClasses[textAlign];
+const containerAlignClass = containerAlignmentClasses[textAlign];
+---
+
+<div data-hero class={`relative w-full h-[520px] lg:h-[600px] flex items-center ${containerAlignClass} overflow-hidden bg-primary`}>
+  <!-- Background Image -->
+  <div class="absolute inset-0">
+    <img 
+      src={imagePath} 
+      alt="" 
+      class="w-full h-full object-cover"
+    />
+    <!-- Navy overlay keeps the top bar and the text readable -->
+    <div class="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/45 to-primary/75"></div>
+  </div>
+  
+  <!-- Content -->
+  <div class={`relative z-10 flex flex-col ${textAlignClass} px-6 lg:px-16 pt-16 max-w-3xl`}>
+    <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-5 leading-tight">
+      {bannerText}
+    </h1>
+    
+    {subtitle && (
+      <p class="text-sm md:text-base text-white/90 mb-8 max-w-xl leading-relaxed">
+        {subtitle}
+      </p>
+    )}
+    
+    {ctaText && ctaLink && (
+      <a href={ctaLink} class="btn btn-light">
+        {ctaText}
+      </a>
+    )}
+  </div>
+</div>
